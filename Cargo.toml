@@ -1,0 +1,27 @@
+[package]
+name = "scrub"
+version = "0.1.0"
+edition = "2021"
+description = "Strip invisible tracking chars, URL trackers, image metadata, and PII from text/images before you paste or upload them anywhere."
+license = "MIT"
+
+[[bin]]
+name = "scrub"
+path = "src/main.rs"
+
+[dependencies]
+regex = "1"
+clap = { version = "=4.4.18", features = ["derive"] }
+arboard = { version = "3", optional = true, default-features = false }
+
+[features]
+default = []
+clip = ["arboard"]
+
+# Optimize for a small, fast single binary.
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
