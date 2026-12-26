@@ -245,7 +245,7 @@ mod tests {
     fn sample_jpeg_with_exif() -> Vec<u8> {
         let mut data = Vec::new();
         data.extend_from_slice(&[0xFF, 0xD8]); // SOI
-        // APP1 EXIF segment
+                                               // APP1 EXIF segment
         let exif_payload = b"Exif\x00\x00FAKEEXIFDATA";
         let seg_len = (exif_payload.len() + 2) as u16;
         data.extend_from_slice(&[0xFF, 0xE1]);

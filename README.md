@@ -4,7 +4,8 @@ Strip invisible tracking characters, URL tracking parameters, image
 metadata (EXIF/GPS/ICC), and PII from text and images — locally, before
 you paste or upload them anywhere.
 
-No network calls. Ever. Single static-ish binary, no runtime deps.
+No network calls. Ever. The default build is a single local binary with no
+clipboard or display-server dependencies.
 
 ```
 $ ls -lh target/release/scrub
@@ -35,7 +36,11 @@ realize:
 
 ## Install / Build
 
-Requires a Rust toolchain (1.74+).
+Download a prebuilt binary for Windows, macOS, or Linux from the
+[GitHub Releases page](https://github.com/amantcodes/scrub/releases). Extract
+the archive and put `scrub` (or `scrub.exe`) on your `PATH`.
+
+To build from source, install Rust 1.74 or newer:
 
 ```bash
 # Core build: text + URL + PII + image scrubbing, no clipboard, no GUI deps
@@ -61,7 +66,36 @@ cat sensitive_prompt.txt | scrub --scrub-pii
 
 # Scrub an image before uploading it to a public repo
 scrub --image screenshot.png --out clean_screenshot.png
+
+# Scrub supported text files recursively into a separate output tree
+scrub --recursive ./notes --out ./clean-notes --scrub-pii
+
+# Load default options from a TOML file
+scrub --config ./scrub.toml < sensitive_prompt.txt
 ```
+
+Recursive mode processes UTF-8 `.txt`, `.md`, `.csv`, `.json`, `.yaml`,
+`.yml`, `.toml`, and `.log` files. It writes only those processed files
+under the output directory, preserving their relative paths; other files
+are skipped. The output directory must be outside the input directory.
+
+Config files use TOML. Command-line flags can enable additional options:
+
+```toml
+scrub_pii = true
+keep_homoglyphs = false
+keep_url_trackers = false
+quiet = false
+```
+
+Pass `--config <PATH>` to load a file. All fields are optional and default
+to `false`; unknown fields are rejected.
+
+Clipboard support is optional and is not included in the prebuilt binaries.
+Build with `--features clip` to enable it. It requires a graphical desktop
+session with a supported system clipboard; headless servers and CI cannot
+use `--clip`. Clipboard backend requirements can vary by operating system
+and Linux desktop environment.
 
 Every run prints a one-line-per-finding summary to **stderr** (so it never
 pollutes stdout when you're piping into another tool):
@@ -80,6 +114,8 @@ Pass `--quiet` to suppress that summary entirely.
 | Flag | Effect |
 |---|---|
 | `--clip` | Read from and write back to the system clipboard instead of stdin/stdout |
+| `--config <PATH>` | Load default options from a TOML config file |
+| `--recursive <DIR>` | Scrub supported text files under a directory (requires `--out <DIR>`) |
 | `--scrub-pii` | Redact emails, API keys/tokens, JWTs, and internal IPv4 addresses |
 | `--keep-homoglyphs` | Don't fold lookalike Cyrillic/Greek letters back to ASCII |
 | `--keep-url-trackers` | Don't touch query parameters on URLs |

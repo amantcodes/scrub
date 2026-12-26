@@ -1,6 +1,6 @@
 [package]
 name = "scrub"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.74"
 description = "Strip invisible tracking chars, URL trackers, image metadata, and PII from text/images before you paste or upload them anywhere."
@@ -19,6 +19,8 @@ path = "src/main.rs"
 [dependencies]
 regex = "1"
 clap = { version = "=4.4.18", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
 arboard = { version = "3", optional = true, default-features = false }
 
 [features]

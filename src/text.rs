@@ -35,7 +35,8 @@ fn is_disguised_space(c: char) -> bool {
     matches!(
         c as u32,
         0x00A0  // no-break space
-        | 0x2000..=0x200A // en quad .. hair space
+        | 0x2000
+            ..=0x200A // en quad .. hair space
         | 0x202F // narrow no-break space
         | 0x205F // medium mathematical space
         | 0x3000 // ideographic space

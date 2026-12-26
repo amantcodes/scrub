@@ -22,10 +22,7 @@ macro_rules! lazy_regex {
 }
 
 // --- Email addresses ---------------------------------------------------
-lazy_regex!(
-    email_re,
-    r"(?i)[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}"
-);
+lazy_regex!(email_re, r"(?i)[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}");
 
 // --- JWTs: header.payload.signature, each segment base64url ------------
 lazy_regex!(
@@ -40,17 +37,17 @@ lazy_regex!(
     api_key_re,
     concat!(
         r"\b(",
-        r"sk-[A-Za-z0-9]{20,}",             // OpenAI-style secret keys
-        r"|sk-ant-[A-Za-z0-9\-]{20,}",       // Anthropic API keys
-        r"|AKIA[0-9A-Z]{16}",                // AWS access key id
-        r"|ASIA[0-9A-Z]{16}",                // AWS temporary access key id
-        r"|ghp_[A-Za-z0-9]{36}",             // GitHub personal access token
-        r"|gho_[A-Za-z0-9]{36}",             // GitHub OAuth token
-        r"|github_pat_[A-Za-z0-9_]{22,}",    // GitHub fine-grained PAT
-        r"|xox[baprs]-[A-Za-z0-9\-]{10,}",   // Slack tokens
-        r"|AIza[0-9A-Za-z_\-]{35}",          // Google API key
-        r"|glpat-[A-Za-z0-9\-_]{20,}",       // GitLab PAT
-        r"|npm_[A-Za-z0-9]{36}",             // npm token
+        r"sk-[A-Za-z0-9]{20,}",            // OpenAI-style secret keys
+        r"|sk-ant-[A-Za-z0-9\-]{20,}",     // Anthropic API keys
+        r"|AKIA[0-9A-Z]{16}",              // AWS access key id
+        r"|ASIA[0-9A-Z]{16}",              // AWS temporary access key id
+        r"|ghp_[A-Za-z0-9]{36}",           // GitHub personal access token
+        r"|gho_[A-Za-z0-9]{36}",           // GitHub OAuth token
+        r"|github_pat_[A-Za-z0-9_]{22,}",  // GitHub fine-grained PAT
+        r"|xox[baprs]-[A-Za-z0-9\-]{10,}", // Slack tokens
+        r"|AIza[0-9A-Za-z_\-]{35}",        // Google API key
+        r"|glpat-[A-Za-z0-9\-_]{20,}",     // GitLab PAT
+        r"|npm_[A-Za-z0-9]{36}",           // npm token
         r"|SG\.[A-Za-z0-9_\-]{20,}\.[A-Za-z0-9_\-]{20,}", // SendGrid
         r"|pk_(live|test)_[A-Za-z0-9]{20,}", // Stripe publishable key
         r"|sk_(live|test)_[A-Za-z0-9]{20,}", // Stripe secret key
@@ -63,11 +60,11 @@ lazy_regex!(
     ipv4_re,
     concat!(
         r"\b(",
-        r"127\.\d{1,3}\.\d{1,3}\.\d{1,3}",          // loopback
-        r"|10\.\d{1,3}\.\d{1,3}\.\d{1,3}",           // 10.0.0.0/8
-        r"|192\.168\.\d{1,3}\.\d{1,3}",              // 192.168.0.0/16
+        r"127\.\d{1,3}\.\d{1,3}\.\d{1,3}",              // loopback
+        r"|10\.\d{1,3}\.\d{1,3}\.\d{1,3}",              // 10.0.0.0/8
+        r"|192\.168\.\d{1,3}\.\d{1,3}",                 // 192.168.0.0/16
         r"|172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3}", // 172.16.0.0/12
-        r"|169\.254\.\d{1,3}\.\d{1,3}",              // link-local
+        r"|169\.254\.\d{1,3}\.\d{1,3}",                 // link-local
         r")\b"
     )
 );
@@ -76,10 +73,26 @@ fn rules() -> &'static [Rule] {
     static RULES: OnceLock<Vec<Rule>> = OnceLock::new();
     RULES.get_or_init(|| {
         vec![
-            Rule { name: "jwt", re: jwt_re, replacement: "[REDACTED_JWT]" },
-            Rule { name: "api_key", re: api_key_re, replacement: "[REDACTED_API_KEY]" },
-            Rule { name: "email", re: email_re, replacement: "[REDACTED_EMAIL]" },
-            Rule { name: "internal_ipv4", re: ipv4_re, replacement: "[REDACTED_IP]" },
+            Rule {
+                name: "jwt",
+                re: jwt_re,
+                replacement: "[REDACTED_JWT]",
+            },
+            Rule {
+                name: "api_key",
+                re: api_key_re,
+                replacement: "[REDACTED_API_KEY]",
+            },
+            Rule {
+                name: "email",
+                re: email_re,
+                replacement: "[REDACTED_EMAIL]",
+            },
+            Rule {
+                name: "internal_ipv4",
+                re: ipv4_re,
+                replacement: "[REDACTED_IP]",
+            },
         ]
     })
 }

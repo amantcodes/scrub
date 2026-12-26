@@ -9,33 +9,68 @@ use std::sync::OnceLock;
 /// cross-platform tracking identity rather than page-functional state.
 const TRACKING_PARAMS: &[&str] = &[
     // Google/Universal Analytics + Google Ads
-    "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
-    "utm_id", "utm_name", "utm_reader", "utm_social", "utm_social-type",
-    "gclid", "gclsrc", "gbraid", "wbraid", "dclid",
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_term",
+    "utm_content",
+    "utm_id",
+    "utm_name",
+    "utm_reader",
+    "utm_social",
+    "utm_social-type",
+    "gclid",
+    "gclsrc",
+    "gbraid",
+    "wbraid",
+    "dclid",
     // Facebook / Meta
-    "fbclid", "fb_action_ids", "fb_action_types", "fb_source", "fb_ref",
+    "fbclid",
+    "fb_action_ids",
+    "fb_action_types",
+    "fb_source",
+    "fb_ref",
     // Microsoft / Bing / LinkedIn
-    "msclkid", "li_fat_id",
+    "msclkid",
+    "li_fat_id",
     // TikTok
     "ttclid",
     // Twitter/X
-    "twclid", "s", "t",
+    "twclid",
+    "s",
+    "t",
     // YouTube share tracking (the video-id `v` param is NOT touched)
-    "si", "feature", "app",
+    "si",
+    "feature",
+    "app",
     // Reddit / share tokens
-    "share_id", "context", "utm_name_", "rdt",
+    "share_id",
+    "context",
+    "utm_name_",
+    "rdt",
     // Instagram
-    "igshid", "igsh",
+    "igshid",
+    "igsh",
     // Mailchimp
-    "mc_cid", "mc_eid",
+    "mc_cid",
+    "mc_eid",
     // HubSpot
-    "_hsenc", "_hsmi", "hsCtaTracking",
+    "_hsenc",
+    "_hsmi",
+    "hsCtaTracking",
     // Marketo / Vero / other ESPs
-    "vero_id", "vero_conv", "mkt_tok",
+    "vero_id",
+    "vero_conv",
+    "mkt_tok",
     // Yandex
     "yclid",
     // Generic affiliate/referral
-    "ref", "ref_src", "ref_url", "referrer", "spm", "scm",
+    "ref",
+    "ref_src",
+    "ref_url",
+    "referrer",
+    "spm",
+    "scm",
     // Snapchat
     "sc_uid",
     // Pinterest
@@ -74,10 +109,7 @@ fn is_youtube_host(host: &str) -> bool {
 }
 
 fn host_of(url_no_query: &str) -> &str {
-    let after_scheme = url_no_query
-        .splitn(2, "://")
-        .nth(1)
-        .unwrap_or(url_no_query);
+    let after_scheme = url_no_query.splitn(2, "://").nth(1).unwrap_or(url_no_query);
     let host_and_path = after_scheme.splitn(2, '/').next().unwrap_or(after_scheme);
     host_and_path
 }
