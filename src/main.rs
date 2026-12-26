@@ -75,8 +75,7 @@ fn load_config(path: Option<&Path>) -> Result<Config, String> {
     };
     let contents = std::fs::read_to_string(path)
         .map_err(|e| format!("couldn't read config {}: {}", path.display(), e))?;
-    toml::from_str(&contents)
-        .map_err(|e| format!("invalid config {}: {}", path.display(), e))
+    toml::from_str(&contents).map_err(|e| format!("invalid config {}: {}", path.display(), e))
 }
 
 fn supported_text_file(path: &Path) -> bool {
@@ -117,7 +116,11 @@ fn run_recursive_mode(input_dir: &Path, output_dir: &Path, cli: &Cli) -> ExitCod
     let output_abs = match std::fs::canonicalize(output_dir) {
         Ok(path) => path,
         Err(error) => {
-            eprintln!("scrub: couldn't resolve {}: {}", output_dir.display(), error);
+            eprintln!(
+                "scrub: couldn't resolve {}: {}",
+                output_dir.display(),
+                error
+            );
             return ExitCode::FAILURE;
         }
     };
@@ -169,7 +172,11 @@ fn run_recursive_mode(input_dir: &Path, output_dir: &Path, cli: &Cli) -> ExitCod
             let input = match std::fs::read_to_string(&path) {
                 Ok(input) => input,
                 Err(e) => {
-                    eprintln!("scrub: couldn't read {} as UTF-8 text: {}", path.display(), e);
+                    eprintln!(
+                        "scrub: couldn't read {} as UTF-8 text: {}",
+                        path.display(),
+                        e
+                    );
                     return ExitCode::FAILURE;
                 }
             };
