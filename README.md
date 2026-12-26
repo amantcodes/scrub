@@ -1,16 +1,30 @@
 # scrub
 
-Strip invisible tracking characters, URL tracking parameters, image
-metadata (EXIF/GPS/ICC), and PII from text and images — locally, before
-you paste or upload them anywhere.
+[![Latest release](https://img.shields.io/github/v/release/amantcodes/scrub)](https://github.com/amantcodes/scrub/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**Clean text, links, and image metadata before you share them.** `scrub`
+removes invisible tracking characters, URL trackers, image metadata, and
+optionally PII—all locally, with no network calls.
 
 No network calls. Ever. The default build is a single local binary with no
 clipboard or display-server dependencies.
 
+## Quick start
+
+Download the archive for your platform from
+[GitHub Releases](https://github.com/amantcodes/scrub/releases/latest),
+extract it, and place `scrub` (or `scrub.exe`) on your `PATH`.
+
+```sh
+printf 'Share https://example.com?utm_source=mail\n' | scrub
+scrub --image screenshot.png --out clean-screenshot.png
 ```
-$ ls -lh target/release/scrub
--rwxr-xr-x 1 root root 1.9M target/release/scrub
-```
+
+For source installs, the crates.io package is named `scrub-local` because
+the names `scrub` and `scrub-cli` are already registered. Once published,
+install it with `cargo install scrub-local`; the executable is still named
+`scrub`.
 
 ## Why
 
@@ -35,10 +49,6 @@ realize:
 `scrub` handles all of it locally in one pass, in milliseconds.
 
 ## Install / Build
-
-Download a prebuilt binary for Windows, macOS, or Linux from the
-[GitHub Releases page](https://github.com/amantcodes/scrub/releases). Extract
-the archive and put `scrub` (or `scrub.exe`) on your `PATH`.
 
 To build from source, install Rust 1.74 or newer:
 
